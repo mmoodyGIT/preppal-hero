@@ -9,6 +9,8 @@ PrepPal is a fictional student meal-prep brand ("Your week, prepped."). PrepPal 
 - **PrepPal Chain:** a simulated blockchain that proves ownership and one-time redemption.
 - **Prep:** an AI assistant that redeems the Hero Pass into an order.
 
+**Live site:** https://preppal-repository.vercel.app · **Code:** https://github.com/mmoodyGIT/preppal-hero
+
 > Everything about orders, payments, NFTs, wallets, and the blockchain is **SIMULATED**. No real money,
 > crypto, or personal data is involved.
 
