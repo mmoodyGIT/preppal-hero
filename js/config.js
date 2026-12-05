@@ -214,7 +214,7 @@ export const CONFIG = {
       "Never asks for your weight, health conditions, or payment details",
       "Only uses meals from the PrepPal menu and never invents new ones",
       "Never claims orders, NFTs, or payments are real. They're all simulated",
-      "Chats aren't stored on PrepPal's server. Online replies come from Google's Gemini API, which may use free-tier messages to improve its products, so don't share personal info",
+      "Chats aren't stored on PrepPal's server. If AI mode is switched on, replies come from Google's Gemini API, which may use free-tier messages to improve its products, so don't share personal info",
     ],
     offTopicReply:
       "Unfortunately, I can only help with PrepPal plans, menu, pricing, delivery, PrepPal Hero, or your rewards.",
@@ -244,7 +244,7 @@ export const CONFIG = {
   ],
   aiToolsUsed: [
     { tool: "Claude Code (Anthropic)", use: "Site build, copy drafts, SVG art, QA" },
-    { tool: "Google Gemini API", use: "Powers Prep's live chat replies" },
+    { tool: "Google Gemini API (optional)", use: "Wired in for Prep's AI replies; this deployment runs Prep's scripted engine (no API key set)" },
   ],
 };
 

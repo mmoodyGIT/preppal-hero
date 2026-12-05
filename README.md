@@ -38,7 +38,7 @@ local web server rather than double-clicking the HTML files.
    - Redeploy.
 4. Every `git push` to `main` redeploys automatically.
 
-Without a key, or if the AI is slow (over 8 s) or errors, Prep switches to offline mode, and every demo flow still works.
+The live site currently has **no key**, so Prep runs its scripted engine ("scripted mode"), which covers every demo flow. With a key, Prep uses Gemini, and if the AI is slow (over 8 s) or errors, it falls back to the scripted engine ("offline mode").
 
 ## Edit things in one place
 

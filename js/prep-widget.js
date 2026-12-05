@@ -41,7 +41,7 @@ function panelHTML({ embedded = false } = {}) {
       <input id="prep-input${sfx}" type="text" autocomplete="off" maxlength="${CONFIG.prep.maxMessageChars}" placeholder="Ask about meals, plans, or your rewards…" />
       <button type="submit" aria-label="Send">${icon("send")}</button>
     </form>
-    <p class="prep-foot">Chats aren't stored on PrepPal's server. Online replies use Google Gemini, so please don't share personal info. Prep is an AI demo and can make mistakes. Orders are SIMULATED.</p>`;
+    <p class="prep-foot">Chats aren't stored on PrepPal's server. Please don't share personal info. Prep can make mistakes. Orders are SIMULATED.</p>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -66,8 +66,10 @@ function createChat(root) {
   function setMode(mode) {
     const dot = root.querySelector("[data-dot]");
     const label = root.querySelector("[data-mode]");
+    const suffix = { offline: "offline mode", scripted: "scripted mode" }[mode];
     dot.classList.toggle("offline", mode === "offline");
-    label.textContent = mode === "offline" ? `${CONFIG.brand.assistantDescriptor} · offline mode` : CONFIG.brand.assistantDescriptor;
+    dot.classList.toggle("scripted", mode === "scripted");
+    label.textContent = suffix ? `${CONFIG.brand.assistantDescriptor} · ${suffix}` : CONFIG.brand.assistantDescriptor;
   }
 
   function typing() {

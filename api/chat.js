@@ -2,7 +2,8 @@
 // POST /api/chat — Prep's AI replies via Google Gemini (Vercel serverless).
 //
 // Env vars (Vercel → Project → Settings → Environment Variables):
-//   GEMINI_API_KEY   required; never put it in front-end code
+//   GEMINI_API_KEY   optional; without it Prep uses its scripted engine.
+//                    Never put the key in front-end code.
 //   GEMINI_MODEL     optional; defaults to the current stable Flash model
 //
 // Request:  { messages: [{ role: "user"|"model", text }], context: {...} }
@@ -48,7 +49,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "POST only" });
   }
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return res.status(503).json({ error: "AI not configured" });
+  // No key = AI mode off on purpose. Answer 200 (no console error) and let the
+  // site use Prep's scripted engine for the rest of the session.
+  if (!key) return res.status(200).json({ reply: null, mode: "scripted" });
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (rateLimited(ip)) return res.status(429).json({ error: "Too many requests. Try again in a minute." });

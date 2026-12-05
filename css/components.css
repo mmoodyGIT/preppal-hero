@@ -568,6 +568,7 @@ dialog.modal[open] { animation: pop-in 220ms var(--ease-out); }
 .prep-head .who span { font-size: 0.78rem; color: #cfe0cc; }
 .prep-head .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #7fd18f; margin-right: 5px; vertical-align: 1px; }
 .prep-head .status-dot.offline { background: var(--pp-orange-cta); }
+.prep-head .status-dot.scripted { background: #c9d6c8; }
 .prep-head button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(246, 244, 236, 0.12); color: var(--pp-cream); display: grid; place-items: center; }
 .prep-head button svg { width: 18px; height: 18px; }
 .prep-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--pp-card); }

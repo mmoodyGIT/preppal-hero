@@ -1,7 +1,7 @@
 // =============================================================================
 // Prep's brain. Order building and Hero Pass redemption are handled HERE, in
 // deterministic code, so they work identically online and offline. Everything
-// else goes to Gemini via /api/chat; if that's missing, slow (>8 s), or errors,
+// else goes to Gemini via /api/chat when a key is set; if AI is off, slow (>8 s), or errors,
 // a scripted intent engine answers instead. The live demo never depends on Wi-Fi.
 // =============================================================================
 
@@ -123,9 +123,11 @@ export function buildContext() {
 // AI call with an 8-second timeout. Returns reply text, or null → offline.
 // ---------------------------------------------------------------------------
 let offlineUntil = 0;
+let scriptedOnly = false; // server has no AI key → scripted engine for this session
 export let lastMode = "unknown";
 
 export async function askAI(history) {
+  if (scriptedOnly) { lastMode = "scripted"; return null; }
   if (Date.now() < offlineUntil || location.protocol === "file:") { lastMode = "offline"; return null; }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), CONFIG.prep.timeoutMs);
@@ -138,6 +140,7 @@ export async function askAI(history) {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    if (data.mode === "scripted") { scriptedOnly = true; lastMode = "scripted"; return null; }
     if (!data.reply) throw new Error("empty");
     lastMode = "online";
     return data.reply;
@@ -163,7 +166,7 @@ export function offlineReply(text) {
   if (has(/allerg|gluten|celiac|nut free|peanut|dairy|lactose|shellfish/))
     return "Allergen details aren't verified in this demo, and cross-contact is possible, so I can't promise any meal is allergen-free. The Peanut Chicken Noodles clearly contain peanuts. For allergies, please check official PrepPal info or ask a professional.";
   if (has(/privacy|private|my data|personal data|stored|tracking|track me|cookies/))
-    return "Your chats aren't stored on PrepPal's server, and rewards and orders live in your browser. When I'm online, your message goes to Google's Gemini API to get a reply, and Google may use free-tier messages to improve its products, so never share personal info with me. 🔒";
+    return "Your chats aren't stored on PrepPal's server, and rewards and orders live in your browser. If AI mode is switched on, messages go to Google's Gemini API to get a reply (Google may use free-tier data to improve its products), so never share personal info with me. 🔒";
   if (has(/^(hi|hey|hello|yo|sup|howdy)\b|good (morning|afternoon|evening)/))
     return "Hey! I'm Prep. I can recommend meals, compare plans, explain PrepPal Hero, or redeem your Hero Pass. What sounds good?";
   if (has(/thank|thx|appreciate/)) return "Anytime! Your week, prepped. 💚";
