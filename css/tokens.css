@@ -1,0 +1,99 @@
+/* ==========================================================================
+   PrepPal design tokens. The ONLY place colors, fonts, radii, and spacing live.
+   Values come from BRAND.md (sampled from the old PrepPal site video + deck).
+   Change a value here and every page, card, and SVG picks it up.
+   ========================================================================== */
+
+/* Fonts (Fraunces, DM Sans, Fredoka) load via <link> tags in each page's <head> for speed.
+   If they can't load (offline demo), the fallbacks below take over. */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Brand greens ---- */
+  --pp-green: #244b35;          /* primary + theme-color meta */
+  --pp-green-deep: #1b3a28;     /* text on orange buttons (5.5:1) */
+  --pp-green-ink: #2f4a35;      /* logo outline + "Prep" letters */
+  --pp-green-700: #3c6249;      /* decor circles, hover on dark */
+  --pp-sage: #6e8a56;           /* 2nd line of two-tone headlines; display size only */
+  --pp-sage-border: #5a7a62;    /* featured/selected borders */
+  --pp-sage-tint: #e1e9da;      /* illustration circles */
+  --pp-sage-wash: #ecf0e4;      /* featured card fill, selected states */
+  --pp-bubble: #f0f4ec;         /* Prep's chat bubble */
+
+  /* ---- Neutrals ---- */
+  --pp-cream: #f6f4ec;          /* page background */
+  --pp-card: #fcfcf6;           /* cards, chat body */
+  --pp-line: #e4e4dc;           /* hairline borders */
+  --pp-text: #1f2a22;           /* body copy (13.5:1) */
+  --pp-muted: #5f675f;          /* secondary copy (5.3:1) */
+
+  /* ---- Warm accents ---- */
+  --pp-orange: #ed8539;         /* decoration only: rules, chip "+", sparks */
+  --pp-orange-price: #cc6619;   /* prices at 24px+ bold */
+  --pp-orange-text: #ad4e0e;    /* small orange text, SIMULATED badge */
+  --pp-orange-cta: #f4944e;     /* CTA button fill */
+  --pp-orange-deep: #e85d04;    /* deck caveat orange, large only */
+  --pp-terracotta: #d6794d;     /* "Pal" in the logo */
+  --pp-peach-tint: #f2e6d6;     /* meal-art circles */
+
+  /* Meal-art food colors live in js/meal-art.js (illustration only). */
+
+  /* ---- Game: rarity frames ---- */
+  --rarity-common: #9aa3a8;
+  --rarity-rare: #2f6fd6;
+  --rarity-epic: #7b3fc4;
+  --rarity-legendary: #d9a521;
+
+  /* ---- Feedback ---- */
+  --ok: #2e7d4f;
+  --bad: #b42318;
+
+  /* ---- Type ---- */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-wordmark: "Fredoka", "DM Sans", system-ui, sans-serif;
+
+  --fs-eyebrow: 0.78rem;
+  --fs-small: 0.875rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.15rem;
+  --fs-h3: 1.35rem;
+  --fs-h2: clamp(1.8rem, 3.2vw, 2.6rem);
+  --fs-h1: clamp(2.4rem, 5.5vw, 4.2rem);
+  --tracking-eyebrow: 0.14em;
+
+  /* ---- Shape ---- */
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --radius-caption: 4px;
+  --radius-pill: 999px;
+  --border: 1px solid var(--pp-line);
+  --shadow-soft: 0 1px 2px rgba(31, 42, 34, 0.06), 0 4px 14px rgba(31, 42, 34, 0.05);
+  --shadow-lift: 0 8px 28px rgba(31, 42, 34, 0.12);
+
+  /* ---- Space ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --gutter: 16px;               /* phone side gutter */
+  --maxw: 1180px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-med: 300ms;
+}
+
+@media (min-width: 720px) {
+  :root { --gutter: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-med: 0ms; }
+}

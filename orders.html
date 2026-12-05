@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Orders — PrepPal</title>
+  <meta name="description" content="Your PrepPal order streak and simulated order history.">
+  <meta name="theme-color" content="#244b35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600&family=Fredoka:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/pages/orders.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-top"></div>
+  <noscript><p class="noscript">This page needs JavaScript turned on.</p></noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="orders-title">
+      <div class="wrap">
+        <span class="eyebrow">My orders</span>
+        <h1 id="orders-title" class="two-tone"><span>Your streak.</span><span class="tone-2">Your history.</span></h1>
+        <p class="lead">Every sample order adds one day to your streak. Reach 14 days to unlock PrepPal Hero.</p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="streak-title">
+      <div class="card streak-summary">
+        <div>
+          <h2 id="streak-title" class="visually-hidden">Order streak</h2>
+          <div class="streak-big" data-slot="streak-big"></div>
+          <p data-slot="streak-text" style="margin:8px 0 14px"></p>
+          <div class="progress orange" data-slot="streak-bar" role="progressbar" aria-label="Order streak" aria-valuemin="0" aria-valuemax="14"><span></span></div>
+          <div class="row" style="margin-top:18px" data-slot="streak-actions"></div>
+        </div>
+        <div>
+          <div class="row" style="justify-content:space-between;margin-bottom:10px">
+            <strong>14-day streak calendar</strong>
+            <span data-sim="Pre-filled demo history (SIMULATED)"></span>
+          </div>
+          <ol class="calendar" data-slot="calendar" aria-label="14-day streak calendar"></ol>
+          <div class="legend">
+            <span><i style="background:repeating-linear-gradient(135deg,#ecf0e4 0 4px,#e4eadc 4px 8px);border:1px solid #5a7a62"></i>Pre-filled demo day</span>
+            <span><i style="background:#ecf0e4;border:1px solid #5a7a62"></i>Your order</span>
+            <span><i style="border:1.5px solid #ed8539"></i>Next day</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight wrap" aria-labelledby="history-title">
+      <div class="row" style="justify-content:space-between;margin-bottom:16px">
+        <h2 id="history-title" style="margin:0">Order history</h2>
+        <span class="muted small">Order numbers, totals, and delivery are <span data-sim></span></span>
+      </div>
+      <div class="order-list" data-slot="orders"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

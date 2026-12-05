@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works — PrepPal Hero</title>
+  <meta name="description" content="How PrepPal Hero works: journey, rules, odds, NFTs, blockchain, AI assistant, and a 60-second demo path.">
+  <meta name="theme-color" content="#244b35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600&family=Fredoka:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/pages/about.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-top"></div>
+  <noscript><p class="noscript">This page needs JavaScript turned on.</p></noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="about-title">
+      <div class="wrap">
+        <span class="eyebrow">For the instructor &amp; graders</span>
+        <h1 id="about-title" class="two-tone"><span>How PrepPal Hero</span><span class="tone-2">works.</span></h1>
+        <p class="lead">An AI-powered metaverse brand experience that turns PrepPal's weekly meal plans into a game, with NFT rewards on a simulated blockchain and an AI assistant that turns rewards into orders.</p>
+        <nav class="toc" aria-label="On this page">
+          <a class="chip" href="#journey">Customer journey</a>
+          <a class="chip" href="#demo">Demo in 60 seconds</a>
+          <a class="chip" href="#simulated">What's simulated</a>
+          <a class="chip" href="#rules">Game rules &amp; points</a>
+          <a class="chip" href="#odds">Wheel odds</a>
+          <a class="chip" href="#why">Why NFTs &amp; blockchain</a>
+          <a class="chip" href="#prep">Prep (AI)</a>
+          <a class="chip" href="#testing">Testing</a>
+          <a class="chip" href="#credits">Credits</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="wrap grid grid-2" id="journey" aria-labelledby="journey-title">
+      <div class="card">
+        <h2 id="journey-title" style="font-size:1.6rem">The customer journey</h2>
+        <ol class="journey" data-slot="journey"></ol>
+      </div>
+      <div class="card card-feature" id="demo">
+        <h2 style="font-size:1.6rem">Demo path in 60 seconds</h2>
+        <ol class="demo-path" data-slot="demo-path"></ol>
+        <p class="small" style="margin:14px 0 0">Open the demo tools anytime with the gear (bottom-left) or <kbd>Shift</kbd> + <kbd>D</kbd>.</p>
+      </div>
+    </section>
+
+    <section class="section-tight wrap grid grid-2" aria-label="Simulated features and rules">
+      <div class="card" id="simulated">
+        <h2 style="font-size:1.6rem">What's simulated <span data-sim></span></h2>
+        <ul class="check-list" data-slot="simulated"></ul>
+      </div>
+      <div class="card" id="rules">
+        <h2 style="font-size:1.6rem">Game rules &amp; point system</h2>
+        <ul class="check-list" data-slot="rules"></ul>
+        <h3 style="font-size:1.1rem;margin-top:16px">Hero stages (energy, not body shape)</h3>
+        <div class="table-wrap"><table class="data" data-slot="stages"></table></div>
+      </div>
+    </section>
+
+    <section class="wrap grid grid-2" aria-label="Odds and rationale">
+      <div class="card" id="odds">
+        <h2 style="font-size:1.6rem">Published Prize Wheel odds</h2>
+        <div class="table-wrap"><table class="data" data-slot="odds"></table></div>
+        <p class="small muted" style="margin:12px 0 0">Wedges are drawn proportional to these odds. The result is picked before the spin with <code>crypto.getRandomValues</code>. Presenter mode can force a rarity for the live demo, but only when it's switched on.</p>
+      </div>
+      <div class="card" id="why">
+        <h2 style="font-size:1.6rem">Why NFTs &amp; blockchain?</h2>
+        <ul class="check-list" data-slot="why"></ul>
+      </div>
+    </section>
+
+    <section class="section-tight wrap grid grid-2" aria-label="Prep and feedback">
+      <div class="card" id="prep">
+        <h2 style="font-size:1.6rem">Prep, the AI assistant</h2>
+        <ul class="check-list" data-slot="prep-can"></ul>
+        <h3 style="font-size:1.1rem;margin-top:16px">Limits &amp; privacy</h3>
+        <ul class="check-list cross" data-slot="prep-limits"></ul>
+      </div>
+      <div class="stack">
+        <div class="card" data-slot="feedback-card"></div>
+        <div class="card" id="credits">
+          <h2 style="font-size:1.6rem">Team &amp; AI tools</h2>
+          <ul class="check-list" data-slot="team"></ul>
+          <h3 style="font-size:1.1rem;margin-top:16px">AI tools used</h3>
+          <ul class="check-list" data-slot="ai-tools"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="testing" aria-labelledby="testing-title">
+      <h2 id="testing-title">Improvements from testing</h2>
+      <div class="table-wrap"><table class="data" data-slot="improvements"></table></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrepPal Chain Explorer — PrepPal</title>
+  <meta name="description" content="A simulated hash-linked ledger proving NFT ownership, rarity, and one-time redemption.">
+  <meta name="theme-color" content="#244b35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600&family=Fredoka:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/pages/chain.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-top"></div>
+  <noscript><p class="noscript">This page needs JavaScript turned on.</p></noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="chain-title">
+      <div class="wrap">
+        <span class="eyebrow">PrepPal Chain · Explorer</span>
+        <h1 id="chain-title" class="two-tone"><span>Every reward.</span><span class="tone-2">On the record.</span></h1>
+        <p class="lead">A small hash-linked ledger that runs in your browser. It proves who owns each NFT, how rare it is, and that a Hero Pass was redeemed only once. <span data-sim></span></p>
+      </div>
+    </section>
+
+    <section class="wrap grid grid-2" aria-label="Wallet and integrity">
+      <div class="card wallet-card" data-slot="wallet"></div>
+      <div class="card">
+        <h2 style="font-size:1.4rem">Is this ledger trustworthy?</h2>
+        <p class="muted small">Recompute every SHA-256 hash, or watch what happens when someone edits an old record.</p>
+        <div class="row">
+          <button class="btn btn-secondary" type="button" data-act="verify"><span data-icon="shield"></span> Verify Chain Integrity</button>
+          <button class="btn btn-ghost" type="button" data-act="tamper"><span data-icon="refresh"></span> Tamper Demo</button>
+        </div>
+        <div data-slot="verify-result" aria-live="polite" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section class="section-tight wrap grid grid-2" aria-label="Look up">
+      <div class="card">
+        <h2 style="font-size:1.3rem">Search the chain</h2>
+        <form class="lookup" data-act="search">
+          <label class="visually-hidden" for="chain-q">Token ID, transaction hash, or redemption code</label>
+          <input id="chain-q" type="search" placeholder="Token ID (#0003), tx hash (0x…), or code (PREP-15-…)">
+          <button class="btn btn-secondary btn-sm" type="submit">Search</button>
+        </form>
+        <div data-slot="search-result" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.3rem">Verify ownership</h2>
+        <form class="lookup" data-act="owner">
+          <label class="visually-hidden" for="owner-q">Token ID</label>
+          <input id="owner-q" type="search" placeholder="Token ID, e.g. PHT-0001 or #0001">
+          <button class="btn btn-secondary btn-sm" type="submit">Check owner</button>
+        </form>
+        <div data-slot="owner-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="blocks-title">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h2 id="blocks-title" style="margin:0">Blocks <span class="muted" style="font-family:var(--font-body);font-size:1rem" data-slot="block-count"></span></h2>
+        <span class="muted small">Newest first · click a row for the full block</span>
+      </div>
+      <div class="table-wrap"><table class="data chain-table" data-slot="blocks"></table></div>
+    </section>
+
+    <section class="section-tight wrap" aria-label="How PrepPal Chain works">
+      <div class="card">
+        <h2 style="font-size:1.4rem">What's simulated vs. a real version</h2>
+        <ul class="explainer-list" data-slot="explainer"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

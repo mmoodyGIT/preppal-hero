@@ -1,0 +1,8 @@
+{
+  "name": "preppal-hero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PrepPal Hero: AI-powered metaverse brand experience (fictional class-project demo). Static site + one Vercel function for Prep.",
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
