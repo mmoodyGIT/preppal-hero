@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu & Build Your Box — PrepPal</title>
+  <meta name="description" content="Pick a PrepPal plan, fill your weekly box from 8 rotating favorites, and place a sample order. A fictional class-project demo.">
+  <meta name="theme-color" content="#244b35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600&family=Fredoka:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/pages/menu.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-top"></div>
+  <noscript><p class="noscript">The box builder needs JavaScript turned on.</p></noscript>
+
+  <main id="main">
+    <section class="page-hero menu-hero" aria-labelledby="menu-title">
+      <div class="wrap">
+        <span class="eyebrow">8 rotating favorites</span>
+        <h1 id="menu-title" class="two-tone"><span>Your meals.</span><span class="tone-2">Your way.</span></h1>
+        <p class="lead">Pick a plan, fill your box, and add extras. Every sample order adds a day to your 14-day streak and brings you closer to unlocking PrepPal Hero.</p>
+        <div class="row">
+          <span data-sim="Sample orders · Simulated"></span>
+          <span class="pill" data-slot="streak-pill"></span>
+          <span class="muted small" data-slot="cutoff"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap builder" id="build" aria-label="Build your box">
+      <div class="builder-main">
+        <!-- Step 1 -->
+        <div class="builder-step" id="step-plan">
+          <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2>Choose your plan</h2></div>
+          <fieldset class="plans-frame" style="margin:0">
+            <legend class="visually-hidden">Weekly plan</legend>
+            <div class="plans" data-slot="plans"></div>
+          </fieldset>
+          <div class="toolbar" style="margin-top:14px">
+            <label class="field-inline">Delivery zone
+              <select data-slot="zone"></select>
+            </label>
+            <span class="zone-hint" data-slot="zone-hint"></span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="builder-step" id="step-meals">
+          <div class="step-head"><span class="step-num" aria-hidden="true">2</span><h2>Pick your meals</h2><span class="muted" data-slot="count-inline" aria-live="polite"></span></div>
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="Filter meals" data-slot="filters"></div>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-ghost btn-sm" data-act="fill"><span data-icon="sparkle"></span> Fill the rest for me</button>
+          </div>
+          <div class="meal-grid" data-slot="meals"></div>
+          <p class="summary-note" style="margin-top:14px"><span data-slot="nutrition-note"></span> <span data-slot="allergen-note"></span></p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="builder-step" id="step-extras">
+          <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2>Add extras</h2><span class="muted small">Optional</span></div>
+          <div class="extras-grid" data-slot="extras"></div>
+          <p class="summary-note">Extra protein is added per meal, in step 2, once a meal is in your box.</p>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <aside class="card box-summary" id="box-summary" aria-labelledby="box-title">
+        <h2 id="box-title">Your box</h2>
+        <p class="muted small" data-s="plan-line" style="margin:0"></p>
+        <div class="box-progress">
+          <div class="progress-label"><span data-s="count"></span><span data-s="count-hint"></span></div>
+          <div class="progress" data-s="bar" role="progressbar" aria-label="Meals in your box" aria-valuemin="0"><span></span></div>
+        </div>
+        <ul class="box-lines" data-s="lines"></ul>
+        <div class="totals" data-s="totals"></div>
+        <button type="button" class="btn btn-primary btn-block btn-lg" data-act="place">Place sample order</button>
+        <p class="summary-note" data-s="place-note" aria-live="polite"></p>
+        <p class="summary-note" data-s="macros"></p>
+        <div class="notice green" style="margin-top:14px">
+          <span data-icon="ticket"></span>
+          <p>Earned a Hero Pass in the game? <a href="prep.html" data-open-prep data-prefill="Redeem my Hero Pass">Redeem it with Prep</a> for 15% off this box.</p>
+        </div>
+        <div class="row" style="margin-top:12px; justify-content:space-between">
+          <button type="button" class="link-btn" data-act="clear">Clear box</button>
+          <span data-sim></span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="minibar" data-slot="minibar" aria-hidden="true">
+      <div class="mb-info" data-s="mb-info"></div>
+      <a class="btn btn-primary btn-sm" href="#box-summary" tabindex="-1">Review box</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

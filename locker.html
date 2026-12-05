@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Locker (NFTs) — PrepPal</title>
+  <meta name="description" content="Your PrepPal Hero Threads NFTs and Hero Pass. Simulated.">
+  <meta name="theme-color" content="#244b35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600&family=Fredoka:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/pages/locker.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-top"></div>
+  <noscript><p class="noscript">This page needs JavaScript turned on.</p></noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="locker-title">
+      <div class="wrap">
+        <span class="eyebrow">My Locker · NFTs</span>
+        <h1 id="locker-title" class="two-tone"><span>Your threads.</span><span class="tone-2">Your hero.</span></h1>
+        <p class="lead">Every NFT you earn in PrepPal Hero lands here. Equip clothing on your avatar, check edition numbers, and redeem your Hero Pass with Prep. <span data-sim></span></p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Wallet">
+      <div class="card wallet-card" data-slot="wallet"></div>
+    </section>
+
+    <section class="section-tight wrap" aria-labelledby="hero-title">
+      <h2 id="hero-title">Your hero</h2>
+      <div class="card" data-slot="customizer"></div>
+    </section>
+
+    <section class="wrap" aria-labelledby="passes-title" data-slot="passes-section">
+      <h2 id="passes-title">Hero Pass</h2>
+      <div data-slot="passes"></div>
+    </section>
+
+    <section class="section-tight wrap" aria-labelledby="collection-title">
+      <div class="row" style="justify-content:space-between;margin-bottom:16px">
+        <h2 id="collection-title" style="margin:0">My collection <span class="muted" style="font-family:var(--font-body);font-size:1rem" data-slot="owned-count"></span></h2>
+        <a class="btn btn-ghost btn-sm" href="play.html">Win more on the Prize Wheel</a>
+      </div>
+      <div class="nft-grid" data-slot="owned"></div>
+      <h3 style="margin-top:28px">Collect them all</h3>
+      <div class="nft-grid" data-slot="missing"></div>
+      <p class="summary-note" style="margin-top:14px">Spins are earned through play only, never sold. Odds: Common 60% · Rare 30% · Epic 9% · Legendary 1%.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

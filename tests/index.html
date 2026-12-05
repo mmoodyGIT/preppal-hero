@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrepPal Hero Tests</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; background: #f6f4ec; color: #1f2a22; }
+    h1 { font-size: 1.4rem; } li { margin: 4px 0; } .pass { color: #2e7d4f; } .fail { color: #b42318; font-weight: 700; }
+    code { background: #e9ecdf; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>PrepPal Hero: rules &amp; chain tests</h1>
+  <p>Runs in the browser (no install). Serve the folder and open <code>/tests/</code>. Does not touch your demo data.</p>
+  <ol id="out"></ol>
+  <p id="sum"></p>
+  <script type="module">
+    import { scoreAnswer, multiplierFor, stageForScore, maxPossibleScore, heroPassDecision, oddsCheck, spinsForRun } from "../js/rules.js";
+    import { sha256, verifyChain, hashBlock } from "../js/chain.js";
+    import { priceBox, emptyBox } from "../js/pricing.js";
+    import { drawRun } from "../js/quiz.js";
+    import { QUESTIONS } from "../js/data/questions.js";
+    const out = document.getElementById("out");
+    let pass = 0, fail = 0;
+    const t = (name, ok, detail = "") => { ok ? pass++ : fail++; out.insertAdjacentHTML("beforeend", `<li class="${ok ? "pass" : "fail"}">${ok ? "✓" : "✗"} ${name} ${detail ? `<code>${detail}</code>` : ""}</li>`); };
+
+    // Scoring
+    t("Correct answer, no time left = 50", scoreAnswer({ correct: true, timeLeft: 0, streak: 1 }).points === 50);
+    t("Correct answer, full time = 75", scoreAnswer({ correct: true, timeLeft: 15, streak: 1 }).points === 75);
+    t("Speed bonus is proportional (7.5 s left → +13)", scoreAnswer({ correct: true, timeLeft: 7.5, streak: 1 }).speed === 13);
+    t("Wrong answer = 0", scoreAnswer({ correct: false, timeLeft: 15, streak: 0 }).points === 0);
+    t("Streak 2 → ×1", multiplierFor(2) === 1);
+    t("Streak 3 → ×1.5", multiplierFor(3) === 1.5);
+    t("Streak 5 → ×2", multiplierFor(5) === 2);
+    t("Streak 3 full-time answer = 113", scoreAnswer({ correct: true, timeLeft: 15, streak: 3 }).points === 113);
+    t("Max possible score ≈ 1,276 (1,000 reachable, < 1,350)", maxPossibleScore() >= 1000 && maxPossibleScore() <= 1350, maxPossibleScore());
+    // Stages
+    t("Stages at 0/200/400/700/1000", [0, 199, 200, 399, 400, 699, 700, 999, 1000].map((s) => stageForScore(s).id).join() === "1,1,2,2,3,3,4,4,5");
+    // Rewards
+    t("500+ earns exactly 1 spin", spinsForRun(499) === 0 && spinsForRun(500) === 1 && spinsForRun(1276) === 1);
+    t("First 1,000+ run earns Hero Pass", heroPassDecision({ score: 1000, bestBefore: 0, everEarned: false, hasActive: false }).earn);
+    t("Second 1,000+ run without beating best: no pass", !heroPassDecision({ score: 1100, bestBefore: 1200, everEarned: true, hasActive: false }).earn);
+    t("Beating best with 1,000+: pass", heroPassDecision({ score: 1250, bestBefore: 1200, everEarned: true, hasActive: false }).earn);
+    t("Never while one is active", !heroPassDecision({ score: 1276, bestBefore: 0, everEarned: false, hasActive: true }).earn);
+    // Odds
+    const odds = oddsCheck(100000);
+    t("100,000 weighted picks within ±0.5% of 60/30/9/1", odds.every((o) => o.withinHalfPoint), odds.map((o) => `${o.id} ${(o.actual * 100).toFixed(2)}%`).join(" · "));
+    // Quiz bank
+    const by = (d) => QUESTIONS.filter((q) => q.difficulty === d).length;
+    t("Question bank has 45+ questions", QUESTIONS.length >= 45, QUESTIONS.length);
+    t("Every question has 4 options and a valid answer", QUESTIONS.every((q) => q.options.length === 4 && q.answerIndex >= 0 && q.answerIndex < 4 && q.explanation));
+    t("Unique question IDs", new Set(QUESTIONS.map((q) => q.id)).size === QUESTIONS.length);
+    t("Difficulty mix roughly 40/40/20", Math.abs(by("easy") / QUESTIONS.length - 0.4) < 0.06 && Math.abs(by("hard") / QUESTIONS.length - 0.2) < 0.06, `${by("easy")}/${by("medium")}/${by("hard")}`);
+    const run = drawRun();
+    t("A run draws 10 distinct questions (4/4/2)", run.length === 10 && new Set(run.map((q) => q.id)).size === 10);
+    t("Shuffled options keep the right answer", run.every((q) => { const orig = QUESTIONS.find((x) => x.id === q.id); return q.options[q.answerIndex] === orig.options[orig.answerIndex]; }));
+    // Pricing
+    const box = emptyBox("lite"); box.meals = { "burrito-bowl": 5 };
+    const p = priceBox(box, { discountPercent: 15 });
+    t("Lite box with Hero Pass: $42 − 15% = $35.70", p.subtotal === 42 && p.discount === 6.3 && p.total === 35.7, `${p.total}`);
+    // Chain
+    t("SHA-256 works", (await sha256("abc")) === "0xba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+    const g = { index: 0, timestamp: "t0", type: "GENESIS", tokenId: null, from: null, to: null, data: {}, prevHash: "0x" + "0".repeat(64) };
+    g.hash = await hashBlock(g);
+    const b1 = { index: 1, timestamp: "t1", type: "MINT_CLOTHING", tokenId: "PHT-0001", from: "0x0", to: "0xabc", data: { rarity: "common" }, prevHash: g.hash };
+    b1.hash = await hashBlock(b1);
+    t("Valid chain verifies", (await verifyChain([g, b1])).ok);
+    const tampered = [g, { ...b1, data: { rarity: "legendary" } }];
+    const v = await verifyChain(tampered);
+    t("Tampered block is detected", !v.ok && v.badIndex === 1, v.reason);
+
+    document.getElementById("sum").innerHTML = `<b class="${fail ? "fail" : "pass"}">${pass} passed, ${fail} failed</b>`;
+  </script>
+</body>
+</html>

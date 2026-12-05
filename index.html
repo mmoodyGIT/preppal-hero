@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrepPal — Your week, prepped.</title>
+  <meta name="description" content="PrepPal: ready-to-heat meals for students, delivered to campus every Sunday. Order for two weeks to unlock PrepPal Hero. A fictional class-project demo.">
+  <meta name="theme-color" content="#244b35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600&family=Fredoka:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-top"></div>
+  <noscript><p class="noscript">PrepPal Hero needs JavaScript turned on to show orders, the game, and Prep.</p></noscript>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Made for college life</span>
+          <h1 id="hero-title" class="two-tone"><span>Your week,</span><span class="tone-2">prepped.</span></h1>
+          <p class="lead">Ready-to-heat meals for students, delivered to campus every Sunday. Less deciding, better fuel, and no 5 PM scramble.</p>
+          <div class="row hero-ctas">
+            <a class="btn btn-primary btn-lg" href="menu.html#build">Start your 2-week streak <span data-icon="arrowRight"></span></a>
+            <a class="btn btn-ghost btn-lg" href="play.html"><span data-icon="gamepad"></span> Play PrepPal Hero</a>
+          </div>
+          <p class="hero-note"><strong>New:</strong> order for two weeks to unlock <strong>PrepPal Hero</strong>, a campus game where you can earn wearable NFTs and 15% off your next box. <span data-sim></span></p>
+        </div>
+        <div class="hero-art">
+          <div class="tint-circle hero-circle" data-slot="hero-logo"></div>
+          <div class="float-bowl" data-slot="hero-bowl"></div>
+          <div class="float-card streak-card tilt-l" data-slot="streak-card"></div>
+        </div>
+      </div>
+      <div class="wrap"><p class="caption-bar">Big week? Small kitchen? Meet PrepPal.</p></div>
+    </section>
+
+    <!-- 2. Value -->
+    <section class="section" aria-labelledby="value-title">
+      <div class="wrap split reverse">
+        <div>
+          <span class="eyebrow">Ready to heat</span>
+          <h2 id="value-title" class="two-tone"><span>Dinner,</span><span class="tone-2">handled.</span></h2>
+          <p class="lead">Pick your week once. We cook, pack, and drop it on campus. You heat, eat, and get back to your life.</p>
+          <ul class="value-list">
+            <li><span class="vi" data-icon="leaf"></span><div><h3>Less decision fatigue</h3><p>No more staring into the fridge at 9 PM. Your meals are already decided.</p></div></li>
+            <li><span class="vi" data-icon="flame"></span><div><h3>Real fuel between classes</h3><p>Balanced bowls with protein, veggies, and grains to keep your energy up.</p></div></li>
+            <li><span class="vi" data-icon="clock"></span><div><h3>No 5 PM scramble</h3><p>Delivered every Sunday, 4–8 PM, to Trinity and a 3-mile radius. Ready in about 3 minutes.</p></div></li>
+          </ul>
+        </div>
+        <div class="value-art">
+          <div class="tint-circle peach" data-slot="value-bowl"></div>
+          <div class="float-card tilt-r">
+            <div class="fc-title"><span data-icon="clock"></span> Your Sunday reset.</div>
+            <div class="muted">Delivered 4–8 PM. Week: handled.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PrepPal Hero loop -->
+    <section class="band-dark on-dark hero-loop" id="hero-game" aria-labelledby="loop-title">
+      <span class="decor-circle green" aria-hidden="true"></span>
+      <span class="decor-circle orange" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="loop-head">
+          <span class="eyebrow">New · PrepPal Hero</span>
+          <h2 id="loop-title" class="two-tone"><span>Eat well.</span><span class="tone-2">Level up.</span></h2>
+          <p>Your meals now power a game. Keep your order streak going, unlock PrepPal Campus, and fuel your hero with nutrition know-how. <span data-sim></span></p>
+        </div>
+        <ol class="loop-steps" data-slot="loop-steps"></ol>
+        <div class="card loop-progress" data-slot="loop-progress"></div>
+      </div>
+    </section>
+
+    <!-- 4. Rewards: NFT tiers + why blockchain -->
+    <section class="section band" aria-labelledby="threads-title">
+      <div class="wrap">
+        <span class="eyebrow">PrepPal Hero Threads · Earned, never sold</span>
+        <h2 id="threads-title" class="two-tone"><span>Collect the threads.</span><span class="tone-2">Prove they're yours.</span></h2>
+        <p class="lead">Score 500+ in the Fuel Quiz to earn a Prize Wheel spin. Every spin mints a wearable NFT for your hero. The odds are published, and the wheel is drawn to match them. <span data-sim></span></p>
+        <div class="tiers grid grid-4" data-slot="tiers"></div>
+        <div class="card why-chain">
+          <h3>Why put rewards on a blockchain?</h3>
+          <p class="muted" style="margin:0">A normal points database can be edited quietly. A hash-linked ledger can't, so students can trust that rare means rare and a discount works once. <span data-sim></span></p>
+          <div class="grid grid-3">
+            <div><h4><span data-icon="sparkle"></span> Provable rarity</h4><p>Odds and max supply are public, and every mint is recorded with an edition number.</p></div>
+            <div><h4><span data-icon="shield"></span> Verified ownership</h4><p>Each NFT belongs to your PrepPal wallet. Anyone can look up who owns a token.</p></div>
+            <div><h4><span data-icon="ticket"></span> One-time redemption</h4><p>When a Hero Pass is used, the ledger marks it redeemed. It can't be copied or reused.</p></div>
+          </div>
+          <p style="margin:18px 0 0"><a href="chain.html">Explore PrepPal Chain <span data-icon="arrowRight"></span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Menu teaser -->
+    <section class="section" aria-labelledby="menu-teaser-title">
+      <div class="wrap">
+        <span class="eyebrow">On the menu this week</span>
+        <h2 id="menu-teaser-title">Something for every kind of week.</h2>
+        <div class="teaser-bowls" data-slot="teaser-bowls"></div>
+        <div class="row">
+          <a class="btn btn-secondary" href="menu.html">See all 8 favorites <span data-icon="arrowRight"></span></a>
+          <span class="muted small">Burrito bowls, teriyaki salmon, tofu stir-fry, peanut noodles, and more.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Plans -->
+    <section class="section" aria-labelledby="plans-title">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Plans from $42 a week</span>
+          <h2 id="plans-title" class="two-tone"><span>No contract.</span><span>Skip a week,</span><span class="tone-2">no stress.</span></h2>
+          <p class="lead" data-slot="pricing-note"></p>
+          <a class="btn btn-primary" href="menu.html#build">Build your box <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="plans-frame"><div class="plans" data-slot="plans"></div></div>
+      </div>
+    </section>
+
+    <!-- 7. Meet Prep -->
+    <section class="section" aria-labelledby="prep-title">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">A little guidance goes a long way</span>
+          <h2 id="prep-title" class="two-tone"><span>Meet Prep.</span><span class="tone-2">Your AI helper.</span></h2>
+          <p class="lead">Compare plans. Explore the menu. Build a sample box, or redeem the Hero Pass you earned in the game, just by asking.</p>
+          <div class="can-list">
+            <span class="chip">Compare Lite, Standard &amp; Athlete</span>
+            <span class="chip">Recommend a high-protein box</span>
+            <span class="chip">Explain the game &amp; odds</span>
+            <span class="chip">Redeem your Hero Pass</span>
+          </div>
+          <button class="btn btn-secondary btn-lg" type="button" data-open-prep>Chat with Prep</button>
+        </div>
+        <div class="chat-mock" aria-label="Example conversation with Prep" role="img" data-slot="chat-mock"></div>
+      </div>
+    </section>
+
+    <!-- 8. End CTA -->
+    <section class="band-dark on-dark end-cta" aria-labelledby="end-title">
+      <span class="decor-circle green" aria-hidden="true"></span>
+      <span class="decor-circle orange" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="logo-card" data-slot="end-logo"></div>
+        <h2 id="end-title">Your week, prepped.</h2>
+        <div class="row">
+          <a class="btn btn-primary btn-lg" href="menu.html#build">Start your 2-week streak <span data-icon="arrowRight"></span></a>
+          <button class="btn btn-ghost btn-lg" type="button" data-open-prep>Meet Prep</button>
+        </div>
+        <p class="muted">A fictional brand. A realistic demo.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

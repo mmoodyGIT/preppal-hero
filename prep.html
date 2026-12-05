@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Prep — PrepPal</title>
+  <meta name="description" content="Chat with Prep, PrepPal's AI helper.">
+  <meta name="theme-color" content="#244b35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,600&family=Fredoka:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="module" src="js/pages/prep.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header" class="site-top"></div>
+  <noscript><p class="noscript">This page needs JavaScript turned on.</p></noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="prep-page-title">
+      <div class="wrap">
+        <span class="eyebrow">Ask Prep</span>
+        <h1 id="prep-page-title" class="two-tone"><span>Meet Prep.</span><span class="tone-2">Your AI helper.</span></h1>
+        <p class="lead">Compare plans, get meal recommendations, learn how PrepPal Hero works, and redeem your Hero Pass into a sample order. All orders are <span data-sim></span></p>
+        <p data-slot="gem-link"></p>
+      </div>
+    </section>
+
+    <section class="wrap prep-layout" aria-label="Prep chat">
+      <div data-slot="chat"></div>
+      <div class="stack">
+        <div class="card">
+          <h2 style="font-size:1.4rem">What Prep can do</h2>
+          <ul class="check-list" data-slot="can"></ul>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.4rem">Prep's limits &amp; privacy</h2>
+          <ul class="check-list cross" data-slot="limits"></ul>
+          <p class="small muted" style="margin:12px 0 0">Prep uses Google's Gemini model when it's online and a scripted backup when it isn't, so the demo always works.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
